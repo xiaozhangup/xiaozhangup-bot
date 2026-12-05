@@ -39,12 +39,14 @@ class CodexUsage: EventUnit(
     private val renameStateFile = File(getDataFolder(), "codex_usage_last_rename.txt")
     private var lastRenameAt = if (renameStateFile.exists()) renameStateFile.readText().trim().toLongOrNull() ?: 0L else 0L
     private var pendingRename: Job? = null
+//    private val qqGroup = "1033959018"
+    private val qqGroup = "959750158"
 
     init {
         ScheduledUtils.getScheduler().launch {
             while (true) {
                 try {
-                    val group = getGroup("1033959018")!!
+                    val group = getGroup(qqGroup)!!
                     val usage = CodexUsage.fetchCodexUsage()
                     val window = usage.rateLimit?.primaryWindow!!
                     val resetAt = window.resetAt!!
@@ -66,7 +68,8 @@ class CodexUsage: EventUnit(
     }
 
     private suspend fun updateGroupName(percent: Int): Unit = renameMutex.withLock {
-        val group = getGroup("1033959018")!!
+        return // TODO
+        val group = getGroup(qqGroup)!!
         val suffix = Regex("（(\\d+)%）$")
         val previous = displayedPercent ?: suffix.find(group.name)?.groupValues?.get(1)?.toIntOrNull()
         if (previous != null && kotlin.math.abs(percent - previous) < 3) return@withLock
@@ -99,7 +102,7 @@ class CodexUsage: EventUnit(
         val context = message.getMessage()
         if (context != "/usage" && context != "/usage rpm" && context != "/usage tpm") return
 
-        getGroup("1033959018")?.let { group ->
+        getGroup(qqGroup)?.let { group ->
             if (group.isMember(sender.id)) {
                 submit {
                     try {
@@ -117,7 +120,7 @@ class CodexUsage: EventUnit(
 
     override fun onGroupMessage(message: Message) {
         val group = message.source.id
-        if (group != "1033959018") return
+        if (group != qqGroup) return
 
         val context = message.getMessage()
         if (context != "/usage" && context != "/usage rpm" && context != "/usage tpm") return
