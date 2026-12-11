@@ -39,8 +39,8 @@ class CodexUsage: EventUnit(
     private val renameStateFile = File(getDataFolder(), "codex_usage_last_rename.txt")
     private var lastRenameAt = if (renameStateFile.exists()) renameStateFile.readText().trim().toLongOrNull() ?: 0L else 0L
     private var pendingRename: Job? = null
-//    private val qqGroup = "1033959018"
-    private val qqGroup = "959750158"
+    private val qqGroup = "1033959018"
+//    private val qqGroup = "959750158"
 
     init {
         ScheduledUtils.getScheduler().launch {
@@ -68,7 +68,7 @@ class CodexUsage: EventUnit(
     }
 
     private suspend fun updateGroupName(percent: Int): Unit = renameMutex.withLock {
-        return // TODO
+//        return // TODO
         val group = getGroup(qqGroup)!!
         val suffix = Regex("（(\\d+)%）$")
         val previous = displayedPercent ?: suffix.find(group.name)?.groupValues?.get(1)?.toIntOrNull()
